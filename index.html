@@ -234,11 +234,11 @@ footer{color:var(--mute);font-size:14px;padding-top:56px;padding-bottom:40px}
   </section>
 
   <figure>
-    <img src="img/oncoprint.jpg" alt="Oncoprint heatmap of somatic mutations across hundreds of cancer cell lines; TP53 in the bottom row is mutated in most of them" width="1099" height="525" loading="lazy">
+    <img src="oncoprint.jpg" alt="Oncoprint heatmap of somatic mutations across hundreds of cancer cell lines; TP53 in the bottom row is mutated in most of them" width="1099" height="525" loading="lazy">
     <figcaption>Mutation oncoprint from exploratory analysis. TP53, the most commonly mutated gene in human cancer, is mutated in most cell lines.</figcaption>
   </figure>
   <figure>
-    <img src="img/pca.jpg" alt="3D PCA scatter of gene expression for cancer cell lines, coloured by cancer type, showing two broad clusters" width="1099" height="525" loading="lazy">
+    <img src="pca.jpg" alt="3D PCA scatter of gene expression for cancer cell lines, coloured by cancer type, showing two broad clusters" width="1099" height="525" loading="lazy">
     <figcaption>Gene expression reduced to three principal components. Two broad clusters appear regardless of cancer type, pointing to a batch effect or a dominant biological signal such as proliferation.</figcaption>
   </figure>
 
@@ -287,7 +287,7 @@ footer{color:var(--mute);font-size:14px;padding-top:56px;padding-bottom:40px}
   // href '#moli' opens the case study; others go straight to GitHub
   const areas = [
     ['Computational biology', [
-      { date: 'Jul 2026', href: '#moli', img: 'img/oncoprint.jpg', alt: 'Mutation oncoprint across cancer cell lines',
+      { date: 'Jul 2026', href: '#moli', img: 'oncoprint.jpg', alt: 'Mutation oncoprint across cancer cell lines',
         title: 'Cancer drug response prediction from multi-omics data',
         text: 'Reimplemented the MOLI deep learning model in PyTorch, combining expression, mutation and copy number data to predict gemcitabine response, then tested its loss design and fixed data leakage.',
         key: 'AUC 0.70 on 937 cell lines, comparable to the original paper',
@@ -299,7 +299,7 @@ footer{color:var(--mute);font-size:14px;padding-top:56px;padding-bottom:40px}
         tags: ['PyTorch Geometric', 'GNNs'] }
     ]],
     ['Pharmacometrics', [
-      { date: 'Nov 2026', href: gh + 'Compartmental-Pharmacokinetic-Modelling-and-Parameter-Estimation', img: 'img/pk-fit.jpg', alt: 'Two-compartment concentration-time curve with noisy data points and weighted fit, on linear and semi-log axes',
+      { date: 'Nov 2026', href: gh + 'Compartmental-Pharmacokinetic-Modelling-and-Parameter-Estimation', img: 'pk-fit.jpg', alt: 'Two-compartment concentration-time curve with noisy data points and weighted fit, on linear and semi-log axes',
         title: 'Pharmacokinetic modelling and parameter estimation',
         text: 'Derived one- and two-compartment IV bolus models from their differential equations, solved the two-compartment model as an eigenvalue problem, and fitted it to noisy, sparsely sampled patient data.',
         key: 'All rate constants recovered within 10% from 10 noisy samples',

@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>In Hyuk Park</title>
+<meta name="claude:search" content="A minimal personal portfolio website for a pharmacist working in machine learning for drug discovery and healthcare. Visitors read a short about section, browse projects grouped by area with figures and key results, open a detailed case study page for a multi-omics drug response project, and view the CV. Clean single column with a round profile photo and one navy accent, in dark or light. Also known as a developer portfolio, resume site or personal homepage.">
+<meta name="description" content="In Hyuk Park: GPhC-registered pharmacist applying machine learning to drug discovery and healthcare.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0a0a0a);--ink:light-dark(#111111,#f2f2f2);--mute:light-dark(#5b5b5b,#a1a1a1);
+--line:light-dark(#e6e6e6,#262626);--card:light-dark(#fafafa,#111111);--chip:light-dark(#efefef,#1f1f1f);
+--acc:light-dark(#1e3a8a,#93b4ff);--accSoft:light-dark(#e8edfb,#14203f);
+--wip:light-dark(#fdf1d8,#33270c);--wipInk:light-dark(#8a5a00,#f5c76a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.65 Inter,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+a{color:inherit;text-underline-offset:3px;text-decoration-thickness:1px}
+a:hover{color:var(--acc)}
+a:focus-visible,button:focus-visible{outline:2px solid var(--acc);outline-offset:3px;border-radius:4px}
+img{max-width:100%;height:auto;display:block}
+h1,h2,h3{margin:0;line-height:1.15;letter-spacing:-.015em}
+[hidden]{display:none!important}
+main,nav .in,footer{max-width:720px;margin:0 auto;padding-inline:max(24px,env(safe-area-inset-left,0px))}
+
+nav{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px)}
+nav .in{display:flex;align-items:center;justify-content:space-between;min-height:68px;gap:12px}
+nav .home{font-weight:700;text-decoration:none}
+nav .links{display:flex;gap:2px}
+nav .links a{text-decoration:none;color:var(--mute);padding:8px 10px;border-radius:8px;font-weight:500}
+nav .links a:hover{color:var(--ink)}
+@media(max-width:480px){nav .home{display:none}nav .in{justify-content:center}}
+
+header{text-align:center;padding:40px 0 16px}
+.avatar{width:128px;height:128px;border-radius:50%;margin:0 auto 22px;object-fit:cover;box-shadow:0 0 0 4px var(--bg),0 0 0 6px var(--acc)}
+header h1{font-size:clamp(32px,6vw,40px);font-weight:800}
+header p{margin:8px 0 0;color:var(--mute);font-size:19px}
+.social{display:flex;justify-content:center;flex-wrap:wrap;gap:6px 18px;margin-top:16px;font-size:15px}
+
+section{padding-top:44px}
+h2{font-size:26px;font-weight:700;margin-bottom:16px}
+section p{margin:0 0 16px}
+
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips b{font-size:13.5px;font-weight:600;padding:3px 10px;border-radius:6px;background:var(--chip)}
+
+.sub{color:var(--mute);margin:-6px 0 8px}
+.area{font-size:15px;font-weight:700;color:var(--acc);margin:28px 0 12px}
+.proj{display:block;text-decoration:none;border:1px solid var(--line);border-radius:14px;background:var(--card);margin-bottom:14px;overflow:hidden;transition:border-color .15s,transform .15s}
+a.proj:hover{color:inherit;border-color:var(--acc);transform:translateY(-2px)}
+.proj .pic{background:#fff;border-bottom:1px solid var(--line);aspect-ratio:2.1/1;overflow:hidden}
+.proj .pic img{width:100%;height:100%;object-fit:cover;object-position:center top}
+.proj .body{padding:18px 20px}
+.top{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;font-size:13.5px;color:var(--mute);font-weight:500}
+.tag{background:var(--accSoft);color:var(--acc);padding:2px 9px;border-radius:999px;font-weight:600}
+.tag.wip{background:var(--wip);color:var(--wipInk)}
+.go{margin-left:auto;font-weight:600;color:var(--acc)}
+.proj h3{font-size:20px;font-weight:700;margin:10px 0 6px}
+.proj p{margin:0;color:var(--mute);font-size:15.5px}
+.key{margin-top:12px;font-size:14.5px;font-weight:600;color:var(--acc)}
+.proj .chips{margin-top:12px}
+.proj .chips b{font-weight:500;font-size:13px}
+.proj.soon{border-style:dashed;background:transparent}
+.all{display:inline-block;margin-top:8px}
+
+.list{list-style:none;margin:0;padding:0}
+.list li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 16px;padding:14px 0;border-top:1px solid var(--line)}
+.list li:last-child{border-bottom:1px solid var(--line)}
+.list strong{font-weight:600}
+.list span{color:var(--mute);font-size:14.5px;white-space:nowrap}
+.list em{grid-column:1/-1;font-style:normal;color:var(--mute);font-size:15px}
+@media(max-width:520px){.list li{grid-template-columns:minmax(0,1fr)}.list span{white-space:normal}}
+
+.cv{display:grid;grid-template-columns:minmax(0,1fr) 180px;gap:24px;align-items:center}
+@media(max-width:520px){.cv{grid-template-columns:minmax(0,1fr)}.thumb{max-width:200px}}
+.thumb{border:1px solid var(--line);border-radius:8px;padding:0;background:#fff;cursor:zoom-in;overflow:hidden;transition:transform .15s}
+.thumb:hover{transform:scale(1.03)}
+.btns{display:flex;flex-wrap:wrap;gap:10px}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:10px;font:600 15px Inter,sans-serif;text-decoration:none;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer}
+.btn.pri{background:var(--acc);color:var(--bg);border-color:var(--acc)}
+.btn:hover{color:inherit;border-color:var(--acc)}
+.btn.pri:hover{color:var(--bg);opacity:.88}
+dialog{border:0;padding:0;background:transparent;width:min(900px,96vw);max-height:94vh}
+dialog::backdrop{background:#000c}
+dialog .bar{display:flex;justify-content:flex-end;margin-bottom:8px}
+dialog .bar .btn{background:#fff;color:#111;border-color:#fff}
+dialog .pg{background:#fff;border-radius:8px;overflow:auto;max-height:88vh}
+
+/* MOLI case study */
+.back{display:inline-block;margin:28px 0 8px;text-decoration:none;color:var(--mute);font-weight:500}
+.cs h1{font-size:clamp(30px,5.4vw,40px);font-weight:800;margin-top:10px}
+.cs .lead{font-size:18.5px;color:var(--mute);margin:14px 0 0}
+.nums{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:28px 0 8px}
+@media(max-width:560px){.nums{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.nums div{border:1px solid var(--line);border-radius:12px;padding:14px 16px;background:var(--card)}
+.nums strong{display:block;font-size:28px;font-weight:800;color:var(--acc);line-height:1.1}
+.nums span{font-size:14px;color:var(--mute)}
+.steps{list-style:none;margin:0;padding:0;display:grid;gap:10px;counter-reset:s}
+.steps li{display:grid;grid-template-columns:34px minmax(0,1fr);gap:14px;align-items:start}
+.steps li:before{counter-increment:s;content:counter(s);display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--accSoft);color:var(--acc);font-weight:700}
+.steps b{display:block}
+.steps span{color:var(--mute);font-size:15.5px}
+figure{margin:20px 0;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+figure img{background:#fff}
+figcaption{padding:10px 14px;font-size:14px;color:var(--mute);border-top:1px solid var(--line)}
+.bars{display:grid;gap:12px;margin:18px 0 6px}
+.bar{display:grid;grid-template-columns:10.5em minmax(0,1fr) 7em;gap:12px;align-items:center;font-size:15px}
+.bar .t{height:26px;border-radius:6px;background:var(--chip);overflow:hidden}
+.bar .f{height:100%;background:color-mix(in srgb,var(--acc) 45%,transparent);border-radius:6px}
+.bar.best .f{background:var(--acc)}
+.bar b{font-weight:600;text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+@media(max-width:520px){.bar{grid-template-columns:minmax(0,1fr) auto}.bar .t{grid-column:1/-1;grid-row:2}}
+.note{font-size:14px;color:var(--mute)}
+.fix{list-style:none;padding:0;margin:0}
+.fix li{border-left:3px solid var(--acc);padding:4px 0 4px 16px;margin-bottom:16px}
+.fix b{display:block}
+.fix span{color:var(--mute);font-size:15.5px}
+
+footer{color:var(--mute);font-size:14px;padding-top:56px;padding-bottom:40px}
+</style>
+</head>
+<body>
+
+<nav aria-label="Main">
+  <div class="in">
+    <a class="home" href="#top">In Hyuk Park</a>
+    <div class="links">
+      <a href="#projects">Projects</a>
+      <a href="#about">About</a>
+      <a href="#cv">CV</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </div>
+</nav>
+
+<main id="homeView">
+  <header id="top">
+    <img class="avatar" src="photo.jpg" alt="Portrait of In Hyuk Park" width="320" height="320">
+    <h1>In Hyuk Park</h1>
+    <p>Pharmacist · Machine learning for drug discovery and healthcare</p>
+    <div class="social">
+      <a href="https://github.com/inhyuk78" target="_blank" rel="noopener">GitHub</a>
+      <a href="https://linkedin.com/in/in-hyuk-park" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="mailto:inhyukpark1245@gmail.com">Email</a>
+    </div>
+  </header>
+
+  <section id="about">
+    <h2>About me</h2>
+    <p>Hello, I'm In Hyuk, a GPhC-registered pharmacist applying machine learning to drug discovery and healthcare. I studied pharmacy at <a href="https://www.ucl.ac.uk/pharmacy/" target="_blank" rel="noopener">UCL</a> and trained as a pharmacist in London.</p>
+    <p>I'm most interested in personalised therapy, and I build models on biological and health data, from multi-omics drug response to wearable sensor signals. You can see some of that work on my <a href="#projects">projects</a>.</p>
+    <p>I'm currently serving as a Pharmacy Specialist Medic in the Republic of Korea Army, and I'm available from June 2027 with a UK Youth Mobility Scheme visa, so no sponsorship is needed.</p>
+  </section>
+
+  <section id="tools">
+    <h2>Tools</h2>
+    <div class="chips" id="toolChips"></div>
+  </section>
+
+  <section id="projects">
+    <h2>Projects</h2>
+    <p class="sub">A selection of my personal work, grouped by area. Everything is on <a href="https://github.com/inhyuk78" target="_blank" rel="noopener">GitHub</a>.</p>
+    <div id="projList"></div>
+    <a class="all" href="https://github.com/inhyuk78?tab=repositories" target="_blank" rel="noopener">See all repositories on GitHub</a>
+  </section>
+
+  <section id="experience">
+    <h2>Experience</h2>
+    <ul class="list" id="expList"></ul>
+  </section>
+
+  <section id="education">
+    <h2>Education</h2>
+    <ul class="list">
+      <li><strong>MPharm, University College London</strong><span>Sep 2020 – Jul 2024</span><em>First Class Honours · Dean's List (top 5%, Year 2) · First Class dissertation on drug release from aspirin-loaded PLGA scaffolds for nerve repair · President, UCL Pharmacy Society</em></li>
+    </ul>
+  </section>
+
+  <section id="cv">
+    <h2>CV</h2>
+    <div class="cv">
+      <div>
+        <p>My full CV on one page: education, projects, clinical and research experience, and skills.</p>
+        <div class="btns">
+          <button class="btn pri" id="openCv" type="button">View CV</button>
+          <a class="btn" id="dlCv" href="cv.pdf" target="_blank" rel="noopener">Download PDF</a>
+        </div>
+      </div>
+      <button class="thumb" id="thumb" type="button" aria-label="Open CV full size"><img src="cv.jpg" alt="First page of In Hyuk Park's CV" width="910" height="1287" loading="lazy"></button>
+    </div>
+  </section>
+
+  <section id="contact">
+    <h2>Contact</h2>
+    <p>The best way to reach me is email at <a href="mailto:inhyukpark1245@gmail.com">inhyukpark1245@gmail.com</a>. You can also find me on <a href="https://linkedin.com/in/in-hyuk-park" target="_blank" rel="noopener">LinkedIn</a>.</p>
+  </section>
+</main>
+
+<main id="moliView" class="cs" hidden>
+  <a class="back" href="#projects">← All projects</a>
+  <div class="top"><span class="tag">Computational biology</span><span>Jul 2026</span></div>
+  <h1>Cancer drug response prediction from multi-omics data</h1>
+  <p class="lead">A from-scratch PyTorch reimplementation of MOLI (Sharifi-Noghabi et al., 2019), a deep learning model that predicts whether a cancer responds to a drug by combining three kinds of molecular data.</p>
+
+  <div class="nums">
+    <div><strong>937</strong><span>cancer cell lines</span></div>
+    <div><strong>3</strong><span>omics data types</span></div>
+    <div><strong>0.70</strong><span>AUC, gemcitabine</span></div>
+    <div><strong>5</strong><span>seeds per experiment</span></div>
+  </div>
+
+  <div class="btns" style="margin-top:20px">
+    <a class="btn pri" href="https://github.com/inhyuk78/Re-implementation-of-MOLI-By-Hossein-Sharifi-Noghabi-" target="_blank" rel="noopener">View code on GitHub</a>
+  </div>
+
+  <section>
+    <h2>Why this project</h2>
+    <p>It sits right on my main interest, personalised therapy: choosing treatment from the molecular profile of each tumour rather than from population averages. Reimplementing a published model end to end was the best way to understand how that works in practice.</p>
+  </section>
+
+  <section>
+    <h2>How it works</h2>
+    <ol class="steps">
+      <li><div><b>Clean and align three omics types</b><span>Gene expression (RNA-seq), somatic mutation and copy number data, reshaped to cell line × gene matrices, imputed, and restricted to the 937 cell lines present in all three.</span></div></li>
+      <li><div><b>Learn a compact code for each</b><span>A separate autoencoder per omics type compresses thousands of genes into a 256-dimensional representation. Only the encoders are kept.</span></div></li>
+      <li><div><b>Integrate late</b><span>The three 256-d codes are concatenated into one 768-d multi-omics profile.</span></div></li>
+      <li><div><b>Classify drug response</b><span>A classifier with a 32-d embedding predicts response, trained with binary cross-entropy plus a triplet loss that pulls cell lines with the same response together.</span></div></li>
+    </ol>
+  </section>
+
+  <figure>
+    <img src="img/oncoprint.jpg" alt="Oncoprint heatmap of somatic mutations across hundreds of cancer cell lines; TP53 in the bottom row is mutated in most of them" width="1099" height="525" loading="lazy">
+    <figcaption>Mutation oncoprint from exploratory analysis. TP53, the most commonly mutated gene in human cancer, is mutated in most cell lines.</figcaption>
+  </figure>
+  <figure>
+    <img src="img/pca.jpg" alt="3D PCA scatter of gene expression for cancer cell lines, coloured by cancer type, showing two broad clusters" width="1099" height="525" loading="lazy">
+    <figcaption>Gene expression reduced to three principal components. Two broad clusters appear regardless of cancer type, pointing to a batch effect or a dominant biological signal such as proliferation.</figcaption>
+  </figure>
+
+  <section>
+    <h2>Does the triplet loss help?</h2>
+    <p>I compared three loss setups for gemcitabine over 5 seeds, using paired t-tests because each seed shares the same split, weights and batch order.</p>
+    <div class="bars" id="abl"></div>
+    <p class="note">Mean test AUC ± SD across 5 seeds. BCE-only beat contrastive + BCE in every seed (p = 0.010). Other differences were not significant.</p>
+    <p>Neither metric-learning loss improved on cross-entropy alone, which matches the original paper's finding for gemcitabine. My scores are in the range of the paper's 0.65, though that figure came from patient data, so the two aren't directly comparable.</p>
+  </section>
+
+  <section>
+    <h2>What went wrong, and how I fixed it</h2>
+    <ul class="fix">
+      <li><b>Data leakage in pre-training</b><span>The autoencoders were first trained on all cell lines, with the train/test split applied afterwards, so test information leaked into the features. I moved the split before pre-training.</span></li>
+      <li><b>Data leakage in evaluation</b><span>One variant scored a suspicious AUC of about 0.96. It turned out the test loader contained training data. Fixing the loader brought it back in line.</span></li>
+      <li><b>Weights carried between experiments</b><span>The same model instance was being reused across loss variants. Each variant now starts from a freshly initialised model.</span></li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Next steps</h2>
+    <p>More seeds, to tell whether the small gap between triplet + BCE and BCE-only is real, and validation on TCGA patient data, as in the original paper, to test whether the model generalises beyond cell lines.</p>
+    <div class="btns">
+      <a class="btn pri" href="https://github.com/inhyuk78/Re-implementation-of-MOLI-By-Hossein-Sharifi-Noghabi-" target="_blank" rel="noopener">View code on GitHub</a>
+      <a class="btn" href="#projects">Back to all projects</a>
+    </div>
+  </section>
+</main>
+
+<dialog id="cvDlg" aria-label="CV">
+  <div class="bar"><button class="btn" id="closeCv" type="button">Close</button></div>
+  <div class="pg"><img src="cv.jpg" alt="In Hyuk Park's CV" width="910" height="1287"></div>
+</dialog>
+
+<footer>In Hyuk Park · Seoul, South Korea</footer>
+
+<script>
+{
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const gh = 'https://github.com/inhyuk78/';
+
+  const tools = ['Python', 'SQL', 'PyTorch', 'PyTorch Geometric', 'scikit-learn', 'Pandas', 'NumPy', 'SciPy', 'RDKit', 'Flask', 'Matplotlib', 'Plotly', 'Jupyter', 'Git'];
+  document.getElementById('toolChips').innerHTML = tools.map(t => `<b>${esc(t)}</b>`).join('');
+
+  // href '#moli' opens the case study; others go straight to GitHub
+  const areas = [
+    ['Computational biology', [
+      { date: 'Jul 2026', href: '#moli', img: 'img/oncoprint.jpg', alt: 'Mutation oncoprint across cancer cell lines',
+        title: 'Cancer drug response prediction from multi-omics data',
+        text: 'Reimplemented the MOLI deep learning model in PyTorch, combining expression, mutation and copy number data to predict gemcitabine response, then tested its loss design and fixed data leakage.',
+        key: 'AUC 0.70 on 937 cell lines, comparable to the original paper',
+        tags: ['PyTorch', 'Autoencoders', 'Multi-omics'], go: 'Read case study →' },
+      { date: 'Oct 2026', href: gh + 'protein-classification-gnn',
+        title: 'Protein classification with graph neural networks',
+        text: 'Tested whether graph structure improves enzyme classification by comparing a GCN with a node-only MLP, and fixed majority-class collapse by switching to sum pooling.',
+        key: '1,113 protein graphs · 73.5% vs 71.7% accuracy',
+        tags: ['PyTorch Geometric', 'GNNs'] }
+    ]],
+    ['Pharmacometrics', [
+      { date: 'Nov 2026', href: gh + 'Compartmental-Pharmacokinetic-Modelling-and-Parameter-Estimation', img: 'img/pk-fit.jpg', alt: 'Two-compartment concentration-time curve with noisy data points and weighted fit, on linear and semi-log axes',
+        title: 'Pharmacokinetic modelling and parameter estimation',
+        text: 'Derived one- and two-compartment IV bolus models from their differential equations, solved the two-compartment model as an eigenvalue problem, and fitted it to noisy, sparsely sampled patient data.',
+        key: 'All rate constants recovered within 10% from 10 noisy samples',
+        tags: ['SciPy', 'NumPy', 'Pharmacokinetics'] }
+    ]],
+    ['Health data and tools', [
+      { date: 'Coming soon', wip: true,
+        title: 'NHS Rx Dashboard',
+        text: 'An interactive web dashboard for exploring NHS prescribing data, which you will be able to try for yourself.',
+        tags: ['Python', 'NHS prescribing data'] },
+      { date: 'Nov 2025', href: gh + 'ChemDetective',
+        title: 'ChemDetective',
+        text: 'A Flask web app that takes a SMILES string or a CSV of molecules and returns functional groups, molecular weight and a rendered structure, using RDKit SMARTS matching.',
+        tags: ['RDKit', 'Flask', 'Pandas'] }
+    ]]
+  ];
+  const card = p => {
+    const inner = `
+      ${p.img ? `<div class="pic"><img src="${esc(p.img)}" alt="${esc(p.alt)}" loading="lazy"></div>` : ''}
+      <div class="body">
+        <div class="top"><span class="tag${p.wip ? ' wip' : ''}">${p.wip ? 'Under construction' : 'Personal'}</span><span>${esc(p.date)}</span>${p.href ? `<span class="go">${esc(p.go || 'GitHub ↗')}</span>` : ''}</div>
+        <h3>${esc(p.title)}</h3>
+        <p>${esc(p.text)}</p>
+        ${p.key ? `<div class="key">${esc(p.key)}</div>` : ''}
+        <div class="chips">${p.tags.map(t => `<b>${esc(t)}</b>`).join('')}</div>
+      </div>`;
+    if (!p.href) return `<div class="proj soon">${inner}</div>`;
+    const ext = p.href.startsWith('http');
+    return `<a class="proj" href="${esc(p.href)}"${ext ? ' target="_blank" rel="noopener"' : ''}>${inner}</a>`;
+  };
+  document.getElementById('projList').innerHTML = areas.map(([a, ps]) =>
+    `<h3 class="area">${esc(a)}</h3>${ps.map(card).join('')}`).join('');
+
+  const exp = [
+    ['Pharmacy Specialist Medic, Republic of Korea Army', 'Dec 2025 – May 2027', 'Medic for 500+ soldiers. Awarded a medal for ranking 1st in Combat Medic Training.'],
+    ['Machine Learning Data Engineering Intern, stēle', 'Jul – Sep 2026', 'Built a quality-control pipeline and visualisation tools for overnight wearable sensor recordings, producing a cleaned dataset for ML training.'],
+    ['Research Intern, Seoul National University', 'Sep – Nov 2025', 'Cell culture and routine HPLC checks in a metabolomics lab.'],
+    ['Trainee Pharmacist, Fulham Pharmacy, London', 'Aug 2024 – Aug 2025', 'Clinical checking, dispensing and patient counselling. Qualified as a GPhC-registered pharmacist.']
+  ];
+  document.getElementById('expList').innerHTML = exp.map(([r, w, d]) =>
+    `<li><strong>${esc(r)}</strong><span>${esc(w)}</span>${d ? `<em>${esc(d)}</em>` : ''}</li>`).join('');
+
+  const abl = [['BCE only', 0.706, 0.007, true], ['Triplet + BCE (full)', 0.696, 0.011], ['Contrastive + BCE', 0.690, 0.006]];
+  document.getElementById('abl').innerHTML = abl.map(([n, m, sd, best]) =>
+    `<div class="bar${best ? ' best' : ''}"><span>${esc(n)}</span><div class="t"><div class="f" style="width:${((m - 0.6) / 0.15 * 100).toFixed(1)}%"></div></div><b>${m.toFixed(3)} ± ${sd.toFixed(3)}</b></div>`).join('');
+
+  // Routing: #moli shows the case study, anything else shows the home page
+  const home = document.getElementById('homeView'), moli = document.getElementById('moliView');
+  const route = () => {
+    const isMoli = location.hash === '#moli';
+    home.hidden = isMoli; moli.hidden = !isMoli;
+    if (isMoli) { window.scrollTo(0, 0); return; }
+    const t = location.hash && document.getElementById(location.hash.slice(1));
+    if (t) requestAnimationFrame(() => t.scrollIntoView());
+  };
+  addEventListener('hashchange', route);
+  route();
+
+  const dlg = document.getElementById('cvDlg');
+  const open = () => { if (dlg.showModal) dlg.showModal(); };
+  document.getElementById('openCv').addEventListener('click', open);
+  document.getElementById('thumb').addEventListener('click', open);
+  document.getElementById('closeCv').addEventListener('click', () => dlg.close());
+  dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
+
+  // Only show the PDF link where cv.pdf is hosted next to the page
+  fetch('cv.pdf', { method: 'HEAD' }).then(r => { if (!r.ok) throw 0; }).catch(() => { document.getElementById('dlCv').style.display = 'none'; });
+}
+</script>
+</body>
+</html>

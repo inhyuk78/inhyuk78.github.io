@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>In Hyuk Park</title>
-<meta name="claude:search" content="A minimal personal portfolio website for a pharmacist working in machine learning for drug discovery and healthcare. Visitors read a short about section, browse projects grouped by area with figures and key results, open a detailed case study page for a multi-omics drug response project, and view the CV. Clean single column with a round profile photo and one navy accent, in dark or light. Also known as a developer portfolio, resume site or personal homepage.">
+<meta name="claude:search" content="A minimal personal portfolio website for a pharmacist working in machine learning for drug discovery and healthcare. Visitors read a short about section, browse projects grouped by area with figures and key results, open a detailed case study page for a multi-omics drug response project, and view the CV. Clean single column with a round profile photo and one navy accent, in dark or light, with a soft glow that follows the mouse. Also known as a developer portfolio, resume site or personal homepage.">
 <meta name="description" content="In Hyuk Park: GPhC-registered pharmacist applying machine learning to drug discovery and healthcare.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -122,6 +122,13 @@ figcaption{padding:10px 14px;font-size:14px;color:var(--mute);border-top:1px sol
 .fix span{color:var(--mute);font-size:15.5px}
 
 footer{color:var(--mute);font-size:14px;padding-top:56px;padding-bottom:40px}
+
+/* soft glow that trails the cursor (mouse and trackpad only) */
+.glow{position:fixed;left:0;top:0;width:560px;height:560px;margin:-280px 0 0 -280px;border-radius:50%;pointer-events:none;z-index:0;opacity:0;transition:opacity .4s;background:radial-gradient(circle,color-mix(in srgb,var(--acc) 16%,transparent) 0%,transparent 65%);will-change:transform}
+.glow.on{opacity:1}
+nav,main,footer,dialog{position:relative;z-index:1}
+nav{position:sticky;z-index:10}
+@media (hover:none),(prefers-reduced-motion:reduce){.glow{display:none}}
 </style>
 </head>
 <body>
@@ -309,7 +316,7 @@ footer{color:var(--mute);font-size:14px;padding-top:56px;padding-bottom:40px}
       { date: 'Coming soon', wip: true,
         title: 'NHS Rx Dashboard',
         text: 'An interactive web dashboard for exploring NHS prescribing data, which you will be able to try for yourself.',
-        tags: ['Python', 'NHS prescribing data'] },
+        tags: ['Python', 'SQL', 'NHS prescribing data'] },
       { date: 'Nov 2025', href: gh + 'ChemDetective',
         title: 'ChemDetective',
         text: 'A Flask web app that takes a SMILES string or a CSV of molecules and returns functional groups, molecular weight and a rendered structure, using RDKit SMARTS matching.',
@@ -367,6 +374,27 @@ footer{color:var(--mute);font-size:14px;padding-top:56px;padding-bottom:40px}
 
   // Only show the PDF link where cv.pdf is hosted next to the page
   fetch('cv.pdf', { method: 'HEAD' }).then(r => { if (!r.ok) throw 0; }).catch(() => { document.getElementById('dlCv').style.display = 'none'; });
+}
+</script>
+<div class="glow" id="glow" aria-hidden="true"></div>
+<script>
+{
+  // Cursor glow: eases toward the pointer so it trails like a soft shadow
+  const g = document.getElementById('glow');
+  if (matchMedia('(hover:hover) and (prefers-reduced-motion:no-preference)').matches) {
+    let tx = innerWidth / 2, ty = innerHeight / 2, x = tx, y = ty, raf = 0;
+    const step = () => {
+      x += (tx - x) * 0.12; y += (ty - y) * 0.12;
+      g.style.transform = `translate(${x}px,${y}px)`;
+      raf = Math.abs(tx - x) + Math.abs(ty - y) > 0.5 ? requestAnimationFrame(step) : 0;
+    };
+    addEventListener('pointermove', e => {
+      if (e.pointerType !== 'mouse') return;
+      tx = e.clientX; ty = e.clientY; g.classList.add('on');
+      if (!raf) raf = requestAnimationFrame(step);
+    });
+    document.documentElement.addEventListener('pointerleave', () => g.classList.remove('on'));
+  }
 }
 </script>
 </body>
